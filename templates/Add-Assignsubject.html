@@ -1,0 +1,75 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container my-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h4 class="mb-0">Assign Subjects to Staff</h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Assign Subject Form -->
+      <div class="row mb-4">
+        <div class="col-lg-6 mx-auto">
+          <div class="card border-0 shadow-sm p-4 bg-light">
+            <form method="post" action="{% url 'assign_sub' %}">
+              {% csrf_token %}
+              
+              <div class="mb-3">
+                <label for="id_staff" class="form-label fw-semibold">Select Staff</label>
+                {{ form.staff }}
+              </div>
+
+              <div class="mb-3">
+                <label for="id_subject" class="form-label fw-semibold">Select Subject</label>
+                {{ form.subject }}
+              </div>
+
+              <div class="text-center">
+                <button type="submit" class="btn btn-success px-4">
+                  <i class="bi bi-check-circle"></i> Assign
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assigned Subjects Table -->
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Staff Name</th>
+              <th>Assigned Subject</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.staff }}</td>
+              <td>{{ i.subject }}</td>
+              <td>
+                <a href="/bca/deleteassign/{{ i.id }}" 
+                   onclick="return confirm('Are you sure you want to remove this assignment?')" 
+                   class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash3"></i> Delete
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="text-muted py-3">No subject assignments found.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

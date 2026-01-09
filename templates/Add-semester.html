@@ -1,0 +1,97 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container py-4 py-lg-5">
+    <div class="row g-4 g-xl-5">
+
+        <!-- LEFT: Add Semester Form -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-header bg-gradient text-white text-center py-4"
+                     style="background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="bi bi-plus-circle-dotted me-2"></i>Add New Semester
+                    </h4>
+                    <small class="opacity-90">Assign semester to a subject</small>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" action="{% url 'add_sem' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="id_subject" class="form-label fw-semibold text-dark">
+                                <i class="bi bi-book-half me-2"></i>Select Subject
+                            </label>
+                            <div class="form-floating">
+                                {{ form.subject }}
+                            </div>
+                            {% if form.subject.errors %}
+                                <div class="text-danger small mt-1">{{ form.subject.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_sem" class="form-label fw-semibold text-dark">
+                                <i class="bi bi-calendar3 me-2"></i>Semester
+                            </label>
+                            <div class="form-floating">
+                                {{ form.sem }}
+                                <label for="id_sem">Enter Semester (e.g., 1, 2, 3...)</label>
+                            </div>
+                            {% if form.sem.errors %}
+                                <div class="text-danger small mt-1">{{ form.sem.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm fw-bold">
+                                <i class="bi bi-check2-circle me-2"></i>Add Semester
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Semester List Table -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-header bg-gradient text-white text-center py-3"
+                     style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-list-ul me-2"></i>Assigned Semesters
+                    </h5>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        {% include "partials/semester_table.html" with data=dat %}
+                    </div>
+
+                    <!-- Optional: Empty State (if your partial doesn't have one) -->
+                    {% if not dat %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox display-6 d-block mb-3"></i>
+                        <h6>No semesters assigned yet</h6>
+                        <small>Start by adding a subject and its semester above</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on("click", ".delete-link", function(e){
+  e.preventDefault();
+  if(!confirm("Are you sure?")) return;
+  var url = $(this).attr("href");
+  $("#semester-table-container").load(url);
+});
+</script>
+
+{% endblock %}

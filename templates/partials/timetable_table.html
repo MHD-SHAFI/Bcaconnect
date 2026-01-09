@@ -1,0 +1,29 @@
+<table border="1px" cellpadding="20pc" class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Semester</th>
+            <th>Day</th>
+            <th>Period 1</th>
+            <th>Period 2</th>
+            <th>Period 3</th>
+            <th>Period 4</th>
+            <th>Period 5</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+
+    {% for i in data %}
+    <tr id="row-{{ i.id }}">
+        <td>{{ i.semester }}</td>
+        <td>{{ i.day }}</td>
+        <td>{{ i.period1 }}</td>
+        <td>{{ i.period2 }}</td>
+        <td>{{ i.period3 }}</td>
+        <td>{{ i.period4 }}</td>
+        <td>{{ i.period5 }}</td>
+        <td><a href="/bca/edittimetable/{{ i.id }}/" class="btn btn-sm btn-primary edit-link">Edit</a></td>
+        <td><a href="/bca/deletetimetable/{{ i.id }}/" class="btn btn-sm btn-danger delete-link">Delete</a></td>
+    </tr>
+    {% endfor %}
+</table>

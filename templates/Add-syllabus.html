@@ -1,0 +1,132 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container py-4 py-lg-5">
+    <div class="row g-4 g-xl-5">
+
+        <!-- LEFT: Upload Syllabus Form -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-header bg-gradient text-white text-center py-4"
+                     style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);">
+                    <h4 class="mb-0 fw-bold">
+                        Upload Syllabus
+                    </h4>
+                    <small class="opacity-90">PDF format recommended • Max 10MB</small>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" enctype="multipart/form-data"
+                          action="{% url 'add_syll' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-4">
+                            <label for="id_subject" class="form-label fw-semibold text-dark">
+                                Select Subject
+                            </label>
+                            <div class="form-floating">
+                                {{ form.subject }}
+                            </div>
+                            {% if form.subject.errors %}
+                                <div class="text-danger small mt-1">{{ form.subject.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="id_syl" class="form-label fw-semibold text-dark">
+                                Syllabus File (PDF)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light">
+                                    Choose File
+                                </span>
+                                {{ form.syl }}
+                            </div>
+                            <div class="form-text text-muted mt-2">
+                                Accepted: .pdf only • Keep file size under 10MB
+                            </div>
+                            {% if form.syl.errors %}
+                                <div class="text-danger small mt-1">{{ form.syl.errors }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-warning btn-lg rounded-pill shadow-sm fw-bold text-dark">
+                                Upload Syllabus
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Syllabus List + Search -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-header bg-gradient text-white text-center py-3"
+                     style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        Uploaded Syllabi
+                    </h5>
+                </div>
+
+                <!-- Search Bar Inside Header -->
+                <div class="card-body p-3 border-bottom">
+                    <form method="get" class="d-flex">
+                        <input type="text" name="q" value="{{ request.GET.q|default:'' }}"
+                               class="form-control me-2" placeholder="Search by subject or semester..."
+                               aria-label="Search syllabus">
+                        <button class="btn btn-outline-primary" type="submit">
+                            Search
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card-body p-0 flex-grow-1">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle text-center">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Subject</th>
+                                    <th>Syllabus</th>
+                                    <th width="100">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in data %}
+                                <tr>
+                                    <td class="fw-semibold">{{ forloop.counter }}</td>
+                                    <td>{{ i.subject }}</td>
+                                    <td>
+                                        <a href="{{ i.syl.url }}" target="_blank"
+                                           class="btn btn-sm btn-success">
+                                            View PDF
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a href="/bca/deletesyllabus/{{ i.id }}/"
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('Permanently delete this syllabus?')">
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-5 text-muted">
+                                        No syllabus uploaded yet.<br>
+                                        <small>Start uploading from the left panel</small>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

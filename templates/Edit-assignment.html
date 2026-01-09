@@ -1,0 +1,6 @@
+
+<form method="post" action="{% url 'edit-assignment' easid.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-sm btn-success">Submit</button>
+</form>

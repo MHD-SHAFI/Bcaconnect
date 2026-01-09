@@ -1,0 +1,63 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container my-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h4 class="mb-0">Academic Calendar</h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Academic Calendar Form -->
+      <div class="row mb-4">
+        <div class="col-lg-6 mx-auto">
+          <div class="card border-0 shadow-sm p-4 bg-light">
+            <form method="post" action="{% url 'academic_cal' %}">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <div class="text-center mt-3">
+                <button type="submit" class="btn btn-success px-4">
+                  <i class="bi bi-calendar-plus"></i> Add Event
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Calendar Table -->
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Occasion</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in dat %}
+            <tr>
+              <td>{{ i.date }}</td>
+              <td>{{ i.occation }}</td>
+              <td>
+                <a href="/bca/deletecalender/{{ i.id }}"
+                   onclick="return confirm('Are you sure you want to delete this event?')"
+                   class="btn btn-sm btn-outline-danger">
+                  <i class="bi bi-trash3"></i> Delete
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-muted py-3">No events added yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

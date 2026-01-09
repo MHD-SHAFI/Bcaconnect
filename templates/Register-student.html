@@ -1,0 +1,86 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+{% if user_form.errors %}
+    <div class="alert alert-danger">
+        {{ user_form.errors }}
+    </div>
+{% endif %}
+
+{% if student_form.errors %}
+    <div class="alert alert-danger">
+        {{ student_form.errors }}
+    </div>
+{% endif %}
+
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4 text-primary">Student Registration</h2>
+
+        <form method="post" action="{% url 'student_register' %}">
+            {% csrf_token %}
+
+            <!-- USER SECTION -->
+            <div class="mb-3">
+                {{ user_form.username.label_tag }}
+                <label>( In Email Only )</label>
+                {{ user_form.username }}
+            </div>
+
+            <div class="mb-3">
+                {{ user_form.email.label_tag }}
+                {{ user_form.email }}
+            </div>
+
+            <div class="mb-3">
+                {{ user_form.password.label_tag }}
+                {{ user_form.password }}
+            </div>
+
+            <div class="mb-3">
+                {{ user_form.confirm_password.label_tag }}
+                {{ user_form.confirm_password }}
+            </div>
+
+            <hr>
+
+            <!-- STUDENT SECTION -->
+            <div class="mb-3">
+                {{ student_form.roll_no.label_tag }}
+                {{ student_form.roll_no }}
+            </div>
+
+            <div class="mb-3">
+                {{ student_form.name.label_tag }}
+                {{ student_form.name }}
+            </div>
+
+            <div class="mb-3">
+                {{ student_form.dob.label_tag }}
+                {{ student_form.dob }}
+            </div>
+
+            <div class="mb-3">
+                {{ student_form.phone.label_tag }}
+                {{ student_form.phone }}
+            </div>
+
+            <div class="mb-3">
+                {{ student_form.address.label_tag }}
+                {{ student_form.address }}
+            </div>
+
+            <div class="mb-3">
+                {{ student_form.course.label_tag }}
+                {{ student_form.course }}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3">
+                Register Student
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

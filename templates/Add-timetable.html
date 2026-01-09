@@ -1,0 +1,185 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container my-5">
+
+  <!-- Add Timetable Card -->
+  <div class="container my-4 my-lg-5">
+  <div class="row g-4">
+
+    <!-- ==================== LEFT: CLEAN STACKED FORM ==================== -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-primary text-white text-center py-3">
+          <h4 class="mb-0">Add Timetable Entry</h4>
+        </div>
+
+        <div class="card-body">
+          <form method="post" action="{% url 'add_time' %}">
+            {% csrf_token %}
+
+            <!-- All fields stacked, full width, same size -->
+            <div class="mb-3">
+              <label class="form-label fw-bold">Semester</label>
+              <div class="form-selectgroup">
+                {{ form.semester }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Day</label>
+              <div class="form-selectgroup">
+                {{ form.day }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Period 1</label>
+              <div class="form-selectgroup">
+                {{ form.period1 }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Period 2</label>
+              <div class="form-selectgroup">
+                {{ form.period2 }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Period 3</label>
+              <div class="form-selectgroup">
+                {{ form.period3 }}
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-bold">Period 4</label>
+              <div class="form-selectgroup">
+                {{ form.period4 }}
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold">Period 5</label>
+              <div class="form-selectgroup">
+                {{ form.period5 }}
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-success btn-lg px-5">
+                Save Timetable
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== RIGHT: WIDE & SPACIOUS TABLE ==================== -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+          <h5 class="mb-0">All Timetable Entries</h5>
+
+          <form method="get" class="d-flex">
+            <input type="text" name="q" value="{{ request.GET.q|default:'' }}"
+                   class="form-control form-control-sm" placeholder="Search semester or day">
+            <button class="btn btn-light btn-sm ms-2">Search</button>
+          </form>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 text-center align-middle">
+              <thead class="table-primary">
+                <tr>
+                  <th style="width:10%">Semester</th>
+                  <th style="width:12%">Day</th>
+                  <th style="width:15%">Period 1</th>
+                  <th style="width:15%">Period 2</th>
+                  <th style="width:15%">Period 3</th>
+                  <th style="width:15%">Period 4</th>
+                  <th style="width:15%">Period 5</th>
+                  <th style="width:13%">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in data %}
+                <tr>
+                  <td class="fw-bold">{{ i.semester }}</td>
+                  <td>{{ i.day }}</td>
+                  <td>{{ i.period1|default:"—" }}</td>
+                  <td>{{ i.period2|default:"—" }}</td>
+                  <td>{{ i.period3|default:"—" }}</td>
+                  <td>{{ i.period4|default:"—" }}</td>
+                  <td>{{ i.period5|default:"—" }}</td>
+                  <td>
+                    <a href="/bca/edittimetable/{{ i.id }}/" class="btn btn-sm btn-warning edit-link">Edit</a>
+                    <a href="/bca/deletetimetable/{{ i.id }}/" class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this entry?')">Delete</a>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="8" class="py-5 text-muted text-center">
+                    No timetable entries yet.
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+  <div id="edit-form-container" class="mt-4"></div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).on("click", ".edit-link", function(e){
+  e.preventDefault();
+  $("#edit-form-container").load($(this).attr("href"));
+});
+
+$(document).on("submit", ".edit-form", function(e){
+  e.preventDefault();
+  var form = $(this);
+  $.post(form.attr("action"), form.serialize(), function(response){
+    $("#timetable-table-container").html(response);
+    $("#edit-form-container").empty();
+  });
+});
+
+$(document).on("click", ".cancel-edit", function(){
+  $("#edit-form-container").empty();
+});
+</script>
+
+    <!-- Tiny CSS to make all form inputs same full width and neat -->
+<style>
+  .form-selectgroup select,
+  .form-selectgroup .form-control {
+    width: 100% !important;
+    height: 48px;
+    font-size: 1rem;
+  }
+  @media (max-width: 992px) {
+    .row > div {
+      order: 1;
+    }
+  }
+</style>
+
+{% endblock %}

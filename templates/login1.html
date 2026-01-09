@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>LOGIN</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="Login Form Template" name="keywords">
+        <meta content="Login Form Template" name="description">
+
+        <!-- Favicon -->
+{#        <link href="img/favicon.ico" rel="icon">#}
+
+        <!-- Stylesheet -->
+        <link href="/static/admin/css1/style.css" rel="stylesheet">
+
+        <style>
+    body {
+        background: url('/static/admin/img/hehe.jpg') no-repeat center center fixed;
+        background-size: cover;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+{#    /* Optional dark overlay for better readability */#}
+{#    .wrapper {#}
+{#        background: rgba(0,0,0,0.4);#}
+{#        min-height: 100vh;#}
+{#        display: flex;#}
+{#        justify-content: center;#}
+{#        align-items: center;#}
+{#        padding: 20px;#}
+{#    }#}
+{##}
+{#    .login-form, .login-text {#}
+{#        background: white;#}
+{#        border-radius: 10px;#}
+{#        padding: 30px;#}
+{#        box-shadow: 0px 0px 15px rgba(0,0,0,0.2);#}
+    }
+</style>
+
+    </head>
+    <body>
+        <div class="wrapper login-1">
+            <div class="container">
+                <div class="col-left">
+                    <div class="login-text">
+                        <h2>Welcome to BCA Connect</h2>
+{#                        <p>Create your account.<br>It's totally free.</p>#}
+{#                        <a class="btn" href="">Sign Up</a>#}
+                    </div>
+                </div>
+                <div class="col-right">
+                    <div class="login-form">
+                        <h2>Login</h2>
+                        {% if messages %}
+                          {% for message in messages %}
+                            <div class="alert alert-danger text-center">
+                              {{ message }}
+                            </div>
+                          {% endfor %}
+                        {% endif %}
+                        <br><br>
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary w-100">Login</button>
+                        </form>
+                        <br>
+                        <a href="/bca/forgotpassword/" style="text-decoration: none; color: black">forgot password ?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

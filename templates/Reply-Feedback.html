@@ -1,0 +1,7 @@
+
+<form method="post" action="{% url 'reply-feedback' rep.id %}" class="form-control">
+    {% csrf_token %}
+    {{ form.response }}
+    <br>
+    <button type="submit" class="btn btn-success">Reply</button>
+</form>

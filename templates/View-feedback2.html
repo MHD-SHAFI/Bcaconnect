@@ -1,0 +1,66 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container my-5">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h4 class="mb-0">Student Feedbacks</h4>
+    </div>
+
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>SI.NO</th>
+              <th>Student</th>
+              <th>Staff</th>
+              <th>Subject</th>
+              <th>Rating</th>
+              <th>Comments</th>
+              <th>Date</th>
+              <th>Response</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for i in data %}
+            <tr class="{% if not i.response %}table-warning{% endif %}">
+              <td>{{ forloop.counter }}</td>
+              <td>{{ i.student }}</td>
+              <td>{{ i.staff }}</td>
+              <td>{{ i.subject }}</td>
+              <td>
+                <span class="badge bg-info text-dark px-3 py-2">{{ i.rating }}</span>
+              </td>
+              <td class="text-start">{{ i.comments }}</td>
+              <td>{{ i.created_at }}</td>
+              <td>
+                {% if i.response %}
+                  <span class="text-success fw-semibold">{{ i.response }}</span>
+                {% else %}
+                  <span class="text-muted">No response yet</span>
+                {% endif %}
+              </td>
+              <td>
+                {% if not i.response %}
+                <a href="/bca/replyfeedback/{{ i.id }}" class="btn btn-sm btn-primary">
+                  <i class="bi bi-reply-fill"></i> Reply
+                </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="9" class="text-center text-muted py-3">No feedbacks available.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

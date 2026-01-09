@@ -1,0 +1,13 @@
+<form method="post" action="/bca/edittimetable/{{ timetable.id }}/" class="edit-form">
+    {% csrf_token %}
+    <label>Semester</label> {{ form.semester }} <br>
+    <label>Day</label> {{ form.day }} <br>
+    <label>Period 1</label> {{ form.period1 }} <br>
+    <label>Period 2</label> {{ form.period2 }} <br>
+    <label>Period 3</label> {{ form.period3 }} <br>
+    <label>Period 4</label> {{ form.period4 }} <br>
+    <label>Period 5</label> {{ form.period5 }} <br>
+    <button type="submit" class="btn btn-success">Update</button>
+    <button type="button" class="btn btn-secondary cancel-edit">Cancel</button>
+</form>
+

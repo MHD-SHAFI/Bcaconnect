@@ -1,0 +1,6 @@
+
+<form method="post" action="{% url 'edit-internal' einid.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Submit</button>
+</form>

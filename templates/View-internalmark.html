@@ -1,0 +1,47 @@
+{% extends 'student-dash.html' %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center fw-bold mb-4">Student Assignment Report</h2>
+
+    <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>SI.NO</th>
+                            <th>Student</th>
+                            <th>Subject</th>
+                            <th>Assignment 1</th>
+                            <th>Assignment 2</th>
+                            <th>Assignment 3</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td class="fw-semibold">{{ forloop.counter }}</td>
+                            <td>{{ i.student }}</td>
+                            <td>{{ i.subject }}</td>
+                            <td>{{ i.assign1 }}</td>
+                            <td>{{ i.assign2 }}</td>
+                            <td>{{ i.assign3 }}</td>
+                            <td class="fw-bold text-primary">{{ i.total }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

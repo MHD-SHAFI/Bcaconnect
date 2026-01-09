@@ -1,0 +1,43 @@
+{% extends 'student-dash.html' %}
+{% block body %}
+
+<div class="container my-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h5 class="mb-0">Subject Syllabus</h5>
+    </div>
+
+    <div class="card-body">
+      <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark text-center">
+          <tr>
+            <th>SI.NO</th>
+            <th>Subject</th>
+            <th>Syllabus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for i in data %}
+          <tr>
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td>{{ i.subject }}</td>
+            <td class="text-center">
+              <a href="{{ i.syl.url }}" class="btn btn-sm btn-primary" target="_blank">
+                Download
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="text-center text-muted py-3">
+              No syllabus uploaded yet.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends 'Staff-dash.html' %}
+{% block body %}
+
+<div class="container my-4">
+  <!-- Internal Mark Form -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h5 class="mb-0">Add / Update Internal Marks</h5>
+    </div>
+
+    <div class="container py-4 py-lg-5">
+    <div class="row g-4 g-xl-5">
+
+        <!-- ==================== LEFT: Form ==================== -->
+        <div class="col-lg-5">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+                <div class="card-header bg-gradient text-white text-center py-4"
+                     style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h4 class="mb-0 fw-bold">
+                        <i class="bi bi-journal-check me-2"></i>Enter Internal Marks
+                    </h4>
+                    <small class="opacity-90">Fill assignment scores accurately</small>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form method="post" action="{% url 'internal-mark' %}" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Student & Subject -->
+                        <div class="row g-4 mb-3">
+                            <div class="col-12">
+                                <label for="id_student" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-person-circle me-2"></i>Student
+                                </label>
+                                <div class="form-floating">
+                                    {{ form.student }}
+                                </div>
+                                {% if form.student.errors %}
+                                    <div class="text-danger small mt-1">{{ form.student.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label for="id_subject" class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-book-half me-2"></i>Subject
+                                </label>
+                                <div class="form-floating">
+                                    {{ form.subject }}
+                                </div>
+                                {% if form.subject.errors %}
+                                    <div class="text-danger small mt-1">{{ form.subject.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <hr class="my-4 opacity-25">
+
+                        <!-- Assignment Marks -->
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-file-earmark-text me-2"></i>Assignment 1
+                                    <span class="text-muted fs-sm">(Max: 2)</span>
+                                </label>
+                                <input type="number" class="form-control form-control-lg text-center"
+                                       name="{{ form.assign1.name }}" value="{{ form.assign1.value|default:'' }}"
+                                       min="0" max="2" step="0.5" {% if form.assign1.field.required %}required{% endif %}>
+                                {% if form.assign1.errors %}
+                                    <div class="text-danger small mt-1">{{ form.assign1.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-file-earmark-check me-2"></i>Assignment 2
+                                    <span class="text-muted fs-sm">(Max: 3)</span>
+                                </label>
+                                <input type="number" class="form-control form-control-lg text-center"
+                                       name="{{ form.assign2.name }}" value="{{ form.assign2.value|default:'' }}"
+                                       min="0" max="3" step="0.5" {% if form.assign2.field.required %}required{% endif %}>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark">
+                                    <i class="bi bi-file-earmark-plus me-2"></i>Assignment 3
+                                    <span class="text-muted fs-sm">(Max: 5)</span>
+                                </label>
+                                <input type="number" class="form-control form-control-lg text-center"
+                                       name="{{ form.assign3.name }}" value="{{ form.assign3.value|default:'' }}"
+                                       min="0" max="5" step="0.5" {% if form.assign3.field.required %}required{% endif %}>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn btn-success btn-lg rounded-pill shadow-sm fw-bold">
+                                <i class="bi bi-check2-all me-2"></i>Submit Marks
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== RIGHT: Table ==================== -->
+        <div class="col-lg-7">
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+                <div class="card-header bg-gradient text-white text-center py-3"
+                     style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-table me-2"></i>Internal Marks Records
+                    </h5>
+                </div>
+
+                <form method="get" class="mb-3">
+                  <div class="input-group">
+                    <input type="text"
+                           name="q"
+                           value="{{ query }}"
+                           class="form-control"
+                           placeholder="Search student">
+                    <button class="btn btn-dark" type="submit">Search</button>
+                  </div>
+                </form>
+
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle text-center">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Student</th>
+                                    <th>Subject</th>
+                                    <th>A1<br><small>(/2)</small></th>
+                                    <th>A2<br><small>(/3)</small></th>
+                                    <th>A3<br><small>(/5)</small></th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in data %}
+                                <tr>
+                                    <td class="fw-semibold">{{ forloop.counter }}</td>
+                                    <td>{{ i.student }}</td>
+                                    <td>{{ i.subject }}</td>
+                                    <td>{{ i.assign1|floatformat:1 }}</td>
+                                    <td>{{ i.assign2|floatformat:1 }}</td>
+                                    <td>{{ i.assign3|floatformat:1 }}</td>
+                                    <td class="fw-bold text-success">{{ i.total }}</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <a href="/bca/editinternalmark/{{ i.id }}/"
+                                               class="btn btn-outline-primary">
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+                                            <a href="/bca/deleteinternalmark/{{ i.id }}/"
+                                               class="btn btn-outline-danger"
+                                               onclick="return confirm('Delete this record permanently?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="8" class="text-muted py-5">
+                                        <i class="bi bi-inbox display-6 d-block mb-3"></i>
+                                        No internal marks recorded yet.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+  <!-- Inline Edit Form -->
+  <div id="edit-form-container" class="mt-4"></div>
+</div>
+
+<!-- jQuery AJAX -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).on("click", ".edit-link", function(e){
+    e.preventDefault();
+    var url = $(this).attr("href");
+    $("#edit-form-container").load(url);
+});
+
+$(document).on("submit", ".edit-form", function(e){
+    e.preventDefault();
+    var form = $(this);
+    var url = form.attr("action");
+    $.post(url, form.serialize(), function(response){
+        $("#timetable-table-container").html(response);
+        $("#edit-form-container").empty();
+    });
+});
+
+$(document).on("click", ".cancel-edit", function(){
+    $("#edit-form-container").empty();
+});
+</script>
+
+{% endblock %}

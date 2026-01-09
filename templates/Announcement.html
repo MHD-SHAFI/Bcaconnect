@@ -1,0 +1,64 @@
+{% extends 'adminindex.html' %}
+{% block body %}
+
+<div class="container my-5">
+  <!-- Announcement Form -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header text-white text-center">
+      <h4 class="mb-0">Post New Announcement</h4>
+    </div>
+    <div class="card-body">
+      <form method="post" action="{% url 'announcement' %}" class="p-2">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="id_content" class="form-label fw-semibold">Announcement Content</label>
+          {{ form.content }}
+        </div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-success px-4">
+            <i class="bi bi-send-fill"></i> Send Announcement
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Announcement Table -->
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white text-center">
+      <h4 class="mb-0">All Announcements</h4>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th>Date</th>
+              <th>Announcement</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+              <td class="fw-semibold">{{ i.date }}</td>
+              <td class="text-start">{{ i.content }}</td>
+              <td>
+                <a href="/bca/deleteannouncement/{{ i.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this announcement?');">
+                  <i class="bi bi-trash-fill"></i> Delete
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="3" class="text-center text-muted py-3">No announcements yet.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
